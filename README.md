@@ -1,6 +1,6 @@
 <div align="center">
 
-# PurpleSol
+# Foot-Rail
 
 ### Retail analytics from the CCTV a store already has
 
