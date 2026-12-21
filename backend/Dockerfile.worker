@@ -1,4 +1,4 @@
-# PurpleSol video worker: decodes uploads, runs YOLO26 + ByteTrack, writes events.
+# Footrail video worker: decodes uploads, runs YOLO26 + ByteTrack, writes events.
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
@@ -22,7 +22,7 @@ COPY app ./app
 # (YOLO_MODEL=/app/yolo11n.pt). See docs/CV_VALIDATION.md.
 COPY yolo26s.pt yolo11n.pt ./
 
-RUN useradd --create-home --uid 10001 app && mkdir -p /tmp/purplesol-worker && chown app /tmp/purplesol-worker
+RUN useradd --create-home --uid 10001 app && mkdir -p /tmp/footrail-worker && chown app /tmp/footrail-worker
 USER app
 ENV APP_ENV=production YOLO_MODEL=/app/yolo26s.pt YOLO_CONFIG_DIR=/tmp/ultralytics
 CMD ["python", "-m", "app.worker"]

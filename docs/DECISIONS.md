@@ -102,7 +102,7 @@ Format: decision, why, what it costs, how to undo.
 * The dashboard calls `/api` on its own domain and Vercel forwards it to Railway.
   The session is an httpOnly, Secure, SameSite=Lax cookie, so scripts cannot read
   it and third-party cookie blocking does not apply. Cookie-authenticated writes
-  also need the `X-PurpleSol-CSRF` header. Passwords use scrypt. Roles: admin
+  also need the `X-Footrail-CSRF` header. Passwords use scrypt. Roles: admin
   and viewer. Login and upload are rate limited in process (per replica).
 * **Cost:** the rate limiter resets on restart and is per replica. Good enough
   for a few users; move it to Postgres if there are many API replicas.
@@ -190,3 +190,17 @@ Format: decision, why, what it costs, how to undo.
   position; `/api/analytics/{store}/heatmap` and the Heatmap page draw them
   over the camera picture. A floor-plan heatmap needs cameras placed on a
   store plan (next step).
+
+## D25. The old product name is removed everywhere, technical names included
+
+* The product name Footrail replaces the old name in the website, API, docs,
+  code comments, and also in technical names: the session cookie
+  (`footrail_session`), the CSRF header (`X-Footrail-CSRF`), the browser
+  filter key, env vars (`FOOTRAIL_NEW_PASSWORD`, `FOOTRAIL_DATA_DIR`), Docker
+  image tags, and the local/CI Postgres user and database names.
+* Cost: everyone signed in is signed out once after deploy (new cookie name).
+  An existing local docker-compose Postgres volume made with the old user name
+  must be recreated (`docker compose down -v`); hosted databases (Neon) are
+  untouched because their URL comes from `DATABASE_URL`.
+* The `purple/` sample-data folder keeps its name (it is data, not branding).
+* Undo: revert the commit.

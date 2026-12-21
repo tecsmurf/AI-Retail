@@ -33,7 +33,7 @@ function LoginForm() {
     <form onSubmit={submit} className="card w-full max-w-sm space-y-4 p-6">
       <div>
         <div className="grid h-10 w-10 place-items-center rounded-xl bg-purple-600 font-bold text-white">P</div>
-        <h1 className="mt-4 text-xl font-semibold">Sign in to PurpleSol</h1>
+        <h1 className="mt-4 text-xl font-semibold">Sign in to Footrail</h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">Accounts are created by an administrator.</p>
       </div>
       <Field label="Email">

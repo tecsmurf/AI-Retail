@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 /**
  * The browser calls /api/* on this origin and Next.js forwards it to the
  * FastAPI backend, so the session cookie stays first-party.
- * API_ORIGIN is read at build time (e.g. https://purplesol-api.up.railway.app).
+ * API_ORIGIN is read at build time (e.g. https://footrail-api.up.railway.app).
  */
 const apiOrigin = (process.env.API_ORIGIN ?? "http://localhost:8000").replace(/\/+$/, "");
 

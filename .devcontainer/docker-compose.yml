@@ -5,11 +5,11 @@ services:
       - ../..:/workspaces:cached
     command: sleep infinity
     environment:
-      DATABASE_URL: postgresql+asyncpg://purplesol:purplesol@db:5432/purplesol
-      TEST_DATABASE_URL: postgresql+asyncpg://purplesol:purplesol@db:5432/purplesol_test
+      DATABASE_URL: postgresql+asyncpg://footrail:footrail@db:5432/footrail
+      TEST_DATABASE_URL: postgresql+asyncpg://footrail:footrail@db:5432/footrail_test
       APP_ENV: development
       SECRET_KEY: codespace-dev-secret-not-for-production
-      ADMIN_EMAIL: admin@purplesol.local
+      ADMIN_EMAIL: admin@footrail.local
       ADMIN_PASSWORD: change-this-password
       API_ORIGIN: http://localhost:8000
     depends_on: [db]
@@ -17,9 +17,9 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: purplesol
-      POSTGRES_USER: purplesol
-      POSTGRES_PASSWORD: purplesol
+      POSTGRES_DB: footrail
+      POSTGRES_USER: footrail
+      POSTGRES_PASSWORD: footrail
     volumes: [devpg:/var/lib/postgresql/data]
 volumes:
   devpg:

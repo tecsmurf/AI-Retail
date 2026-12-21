@@ -67,7 +67,7 @@ Peak memory about 0.9 GB per worker. Total run 67 s for about 4.5 minutes of vid
    further calls to google-analytics.com. No footage or counts were in those
    events, but a store's IT team would see the traffic.
 2. **Not on `main`: the chain-product work and the Footrail name.** The app on
-   `main` still says "PurpleSol". The rebrand, sign-up, multi-store roles, edge
+   `main` still says "Footrail". The rebrand, sign-up, multi-store roles, edge
    box for live RTSP cameras, reports and privacy changes were built in October
    on local branches that were never pushed, and are not on GitHub. The website
    redesign (PR #4) is separate.

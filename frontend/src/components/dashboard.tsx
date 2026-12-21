@@ -33,7 +33,7 @@ interface DashboardValue {
   query: { start: string; end: string; data: DataMode };
 }
 
-const KEY = "purplesol.filters.v1";
+const KEY = "footrail.filters.v1";
 const DashboardContext = createContext<DashboardValue | null>(null);
 
 function readSaved(): Filters {

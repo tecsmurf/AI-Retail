@@ -1,4 +1,4 @@
-"""PurpleSol API application."""
+"""Footrail API application."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from app.models.user import ROLE_ADMIN, User
 from app.security import hash_password
 
 configure_logging()
-logger = structlog.get_logger("purplesol.api")
+logger = structlog.get_logger("footrail.api")
 
 
 async def bootstrap_admin() -> None:
@@ -60,7 +60,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="PurpleSol API",
+    title="Footrail API",
     description="Anonymous retail analytics from existing CCTV footage.",
     version=settings.app_version,
     lifespan=lifespan,
@@ -74,7 +74,7 @@ app.add_middleware(
     allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type", "Authorization", "X-PurpleSol-CSRF", "X-API-Key", "X-Request-ID"],
+    allow_headers=["Content-Type", "Authorization", "X-Footrail-CSRF", "X-API-Key", "X-Request-ID"],
     expose_headers=["X-Request-ID"],
 )
 
@@ -112,4 +112,4 @@ for r in (system_router, auth_router, users_router, stores_router, events_router
 
 @app.get("/", include_in_schema=False)
 async def root():
-    return {"name": "PurpleSol API", "version": settings.app_version, "health": "/health/ready"}
+    return {"name": "Footrail API", "version": settings.app_version, "health": "/health/ready"}

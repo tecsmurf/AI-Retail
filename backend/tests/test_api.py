@@ -62,7 +62,7 @@ async def test_login_wrong_password_and_rate_limit(anon, admin):
 
 async def test_cookie_session_requires_csrf_header_for_writes(admin):
     assert (await admin.get("/api/auth/me")).json()["role"] == "admin"
-    r = await admin.post("/api/stores", json={"store_code": "x1", "name": "X"}, headers={"X-PurpleSol-CSRF": ""})
+    r = await admin.post("/api/stores", json={"store_code": "x1", "name": "X"}, headers={"X-Footrail-CSRF": ""})
     assert r.status_code == 403
 
 
