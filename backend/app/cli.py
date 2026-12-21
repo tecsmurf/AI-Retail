@@ -20,7 +20,7 @@ from app.security import hash_password
 
 
 def _password() -> str:
-    pw = os.environ.get("PURPLESOL_NEW_PASSWORD") or getpass.getpass("Password (min 10 chars): ")
+    pw = os.environ.get("FOOTRAIL_NEW_PASSWORD") or getpass.getpass("Password (min 10 chars): ")
     if len(pw) < 10:
         sys.exit("Password must be at least 10 characters")
     return pw
@@ -48,7 +48,7 @@ async def reset_password(email: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="PurpleSol admin commands")
+    parser = argparse.ArgumentParser(description="Footrail admin commands")
     sub = parser.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("create-user")
     c.add_argument("email")

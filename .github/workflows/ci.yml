@@ -23,12 +23,12 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: purplesol
-          POSTGRES_PASSWORD: purplesol
-          POSTGRES_DB: purplesol_test
+          POSTGRES_USER: footrail
+          POSTGRES_PASSWORD: footrail
+          POSTGRES_DB: footrail_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U purplesol" --health-interval 5s --health-timeout 5s --health-retries 10
+          --health-cmd "pg_isready -U footrail" --health-interval 5s --health-timeout 5s --health-retries 10
     defaults:
       run:
         working-directory: backend
@@ -47,7 +47,7 @@ jobs:
       - run: ruff check app tests
       - name: Tests
         env:
-          TEST_DATABASE_URL: ${{ matrix.db == 'postgres' && 'postgresql+asyncpg://purplesol:purplesol@localhost:5432/purplesol_test' || '' }}
+          TEST_DATABASE_URL: ${{ matrix.db == 'postgres' && 'postgresql+asyncpg://footrail:footrail@localhost:5432/footrail_test' || '' }}
         run: python -m pytest -q
 
   frontend:
@@ -74,8 +74,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build API image
-        run: docker build -t purplesol-api backend
+        run: docker build -t footrail-api backend
       - name: Build worker image
-        run: docker build -t purplesol-worker -f backend/Dockerfile.worker backend
+        run: docker build -t footrail-worker -f backend/Dockerfile.worker backend
       - name: Worker image can load the model
-        run: docker run --rm --entrypoint python purplesol-worker -c "from app.cv.detector import PersonDetector; d=PersonDetector(); d.load(); print(d.model_sha256)"
+        run: docker run --rm --entrypoint python footrail-worker -c "from app.cv.detector import PersonDetector; d=PersonDetector(); d.load(); print(d.model_sha256)"

@@ -1,12 +1,12 @@
 """Authentication, authorization, and rate limiting.
 
 Sessions are stateless HMAC-signed tokens stored in an httpOnly cookie
-(``purplesol_session``). The frontend reaches the API through a same-origin
+(``footrail_session``). The frontend reaches the API through a same-origin
 proxy, so the cookie is first-party and works on mobile Safari. Bearer tokens
 with the same format are accepted for scripts.
 
 State-changing requests authenticated by cookie must carry the
-``X-PurpleSol-CSRF: 1`` header; browsers cannot send that cross-site without a
+``X-Footrail-CSRF: 1`` header; browsers cannot send that cross-site without a
 CORS preflight that our CORS policy rejects.
 """
 
@@ -32,8 +32,8 @@ from app.config import settings
 from app.database import get_db
 from app.models.user import ROLE_ADMIN, User
 
-SESSION_COOKIE = "purplesol_session"
-CSRF_HEADER = "x-purplesol-csrf"
+SESSION_COOKIE = "footrail_session"
+CSRF_HEADER = "x-footrail-csrf"
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 
 # ── Password hashing (stdlib scrypt) ─────────────────────────────

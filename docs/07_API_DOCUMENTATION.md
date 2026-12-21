@@ -2,7 +2,7 @@
 
 ## Base URL
 - Development: `http://localhost:8000`
-- Production: `https://purplesol-api.railway.app`
+- Production: `https://footrail-api.railway.app`
 
 ## Authentication
 Currently open (development mode). Production would use JWT/API keys.

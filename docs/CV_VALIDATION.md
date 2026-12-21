@@ -1,7 +1,7 @@
 # CV validation
 
 Status: **validated on public sample clips only.** The pipeline has not yet been
-measured on PurpleSol's own store footage, so none of the numbers below should be
+measured on Footrail's own store footage, so none of the numbers below should be
 read as store accuracy. Re-run the same procedure on store clips before relying on
 footfall figures.
 
@@ -128,7 +128,7 @@ COCO photos are not store CCTV. These numbers rank the models; they are not a
 store accuracy figure. That still needs the store's own clips.
 
 **Licence.** YOLO11, YOLO12 and YOLO26 weights and the Ultralytics library are
-AGPL-3.0. Selling PurpleSol as a closed product needs either an Ultralytics
+AGPL-3.0. Selling Footrail as a closed product needs either an Ultralytics
 Enterprise licence or AGPL compliance. This was already true with YOLO11n.
 
 ## Pipeline 2.1 changes (2026-11-08)
@@ -232,7 +232,7 @@ compare on that store's clips before switching.
 
 ## Not yet measured
 
-* Accuracy on PurpleSol's own CCTV clips (8 clips, about 775 MB). They are on the
+* Accuracy on Footrail's own CCTV clips (8 clips, about 775 MB). They are on the
   owner's PC, which was offline during this work. When it is reachable, add each
   clip and its camera layout to a private ground-truth file (do not commit the
   footage) and run `app.cv.evaluate` on it.

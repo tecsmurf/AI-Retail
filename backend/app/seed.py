@@ -28,7 +28,7 @@ from app.services import pos_service
 from app.services.ingest import import_legacy_cv_events, import_sample_events
 
 REPO_DIR = Path(__file__).resolve().parents[2]
-DATA_DIR = Path(os.environ.get("PURPLESOL_DATA_DIR", REPO_DIR / "purple"))
+DATA_DIR = Path(os.environ.get("FOOTRAIL_DATA_DIR", REPO_DIR / "purple"))
 LEGACY_FILE = Path(__file__).resolve().parents[1] / "data" / "cv_events.jsonl"
 
 STORES = [
@@ -145,7 +145,7 @@ async def run(sample: bool, legacy: bool) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Seed PurpleSol reference data (idempotent)")
+    parser = argparse.ArgumentParser(description="Seed Footrail reference data (idempotent)")
     parser.add_argument("--sample", action="store_true", help="import the bundled sample events and POS CSV")
     parser.add_argument("--legacy", action="store_true", help="import v1 cv_events.jsonl as legacy_cv")
     args = parser.parse_args()

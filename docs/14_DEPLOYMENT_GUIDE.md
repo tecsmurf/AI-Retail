@@ -6,20 +6,20 @@
 
 ### Step 1: Initialize Git Repository
 ```bash
-cd "c:\Users\adity\OneDrive\Desktop\purple sol"
+cd path\to\AI-Retail
 git init
 git add .
-git commit -m "PurpleSol v1.0 - AI Retail Intelligence Platform"
+git commit -m "Footrail v1.0 - AI Retail Intelligence Platform"
 ```
 
 ### Step 2: Create GitHub Repository
 1. Go to https://github.com/new
-2. Name: `purplesol` or `retail-intelligence`
+2. Name: `footrail` or `retail-intelligence`
 3. Private repo
 4. **Don't** add README (we have one)
 5. Push:
 ```bash
-git remote add origin https://github.com/YOUR_USERNAME/purplesol.git
+git remote add origin https://github.com/YOUR_USERNAME/footrail.git
 git branch -M main
 git push -u origin main
 ```
@@ -30,14 +30,14 @@ git push -u origin main
 
 1. Go to https://vercel.com/new
 2. Click "Import Git Repository"
-3. Select your `purplesol` repo
+3. Select your `footrail` repo
 4. Configure:
    - **Framework Preset**: Next.js
    - **Root Directory**: `frontend`
    - **Build Command**: `npm run build`
    - **Output Directory**: `.next`
 5. Environment Variables (optional for now):
-   - `NEXT_PUBLIC_API_URL` = `https://purplesol-api.up.railway.app` (add after Railway deploy)
+   - `NEXT_PUBLIC_API_URL` = `https://footrail-api.up.railway.app` (add after Railway deploy)
 6. Click **Deploy**
 
 **Custom domain**: After deploy, go to Settings → Domains → add `retail-intelligence.vercel.app` or your custom domain.
@@ -64,7 +64,7 @@ SECRET_KEY=your-production-secret-key-here
 6. Railway auto-detects the `Dockerfile`
 7. Click **Deploy**
 
-The API will be at: `https://purplesol-api.up.railway.app`
+The API will be at: `https://footrail-api.up.railway.app`
 
 ---
 
@@ -72,12 +72,12 @@ The API will be at: `https://purplesol-api.up.railway.app`
 
 1. Go to https://neon.tech
 2. Sign up (free tier: 512MB storage, 1 project)
-3. Create project: `purplesol`
-4. Create database: `purplesol`
+3. Create project: `footrail`
+4. Create database: `footrail`
 5. Copy the connection string
 6. Format for asyncpg:
 ```
-postgresql+asyncpg://USER:PASSWORD@EP.us-east-2.aws.neon.tech/purplesol?sslmode=require
+postgresql+asyncpg://USER:PASSWORD@EP.us-east-2.aws.neon.tech/footrail?sslmode=require
 ```
 7. Set this as `DATABASE_URL` in Railway
 

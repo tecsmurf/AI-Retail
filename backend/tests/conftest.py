@@ -11,7 +11,7 @@ import os
 import tempfile
 from pathlib import Path
 
-_TMP = Path(tempfile.mkdtemp(prefix="purplesol-tests-"))
+_TMP = Path(tempfile.mkdtemp(prefix="footrail-tests-"))
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite+aiosqlite:///{_TMP / 'test.db'}"
 os.environ["APP_ENV"] = "test"
 os.environ["SECRET_KEY"] = "test-secret-key-0123456789abcdef0123456789"
@@ -81,7 +81,7 @@ async def _login(email: str, password: str, role: str) -> AsyncClient:
     c = _client()
     r = await c.post("/api/auth/login", json={"email": email, "password": password})
     assert r.status_code == 200, r.text
-    c.headers["X-PurpleSol-CSRF"] = "1"
+    c.headers["X-Footrail-CSRF"] = "1"
     return c
 
 

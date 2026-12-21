@@ -1,4 +1,4 @@
-# Using and changing PurpleSol from a phone
+# Using and changing Footrail from a phone
 
 The goal: run the store analytics, upload footage, and make code changes with
 your laptop switched off. Two pieces make that possible.
@@ -47,7 +47,7 @@ Vercel and Railway redeploy from `main` automatically once connected.
    stores.
 3. In the terminal: `make dev`. This starts the API on 8000, the worker, and the
    dashboard on 3000. Codespaces forwards port 3000; open it and sign in as
-   `admin@purplesol.local` / `change-this-password` (development only).
+   `admin@footrail.local` / `change-this-password` (development only).
 4. `make test` runs the backend tests and frontend checks; `make lint` runs the
    linters.
 5. Commit and push from the Source Control panel, then open a pull request.

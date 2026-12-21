@@ -52,7 +52,7 @@
 
 ## Overview
 
-Online shops know exactly how visitors behave. Physical stores mostly know only what was sold. PurpleSol closes that gap using the cameras the store already has:
+Online shops know exactly how visitors behave. Physical stores mostly know only what was sold. Footrail closes that gap using the cameras the store already has:
 
 1. **Upload** a CCTV recording for a camera, from a phone or a laptop.
 2. A **background worker** detects people (YOLO), tracks them (ByteTrack) as anonymous numbers, and turns their movement into events. These are entries and exits across a drawn line, zone visits with dwell time, queue waits, and whether the person reached the counter.
@@ -353,7 +353,7 @@ docker compose up --build                 # Postgres, migrations, API :8000, wor
 cd frontend && npm ci && npm run dev      # dashboard http://localhost:3000
 ```
 
-The first admin is `ADMIN_EMAIL` / `ADMIN_PASSWORD` (compose defaults: `admin@purplesol.local` / `change-this-password`). Add `--profile s3` to also start MinIO for testing S3 uploads.
+The first admin is `ADMIN_EMAIL` / `ADMIN_PASSWORD` (compose defaults: `admin@footrail.local` / `change-this-password`). Add `--profile s3` to also start MinIO for testing S3 uploads.
 
 ### Option B: GitHub Codespaces / Dev Container
 
@@ -428,7 +428,7 @@ flowchart LR
     RA & RW --> R2[("Cloudflare R2")]
 ```
 
-The step-by-step guide is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). It covers creating the Neon database and R2 bucket (with CORS for presigned uploads), the two Railway services from their config files, and the Vercel project. Using and changing PurpleSol from a phone is covered in [docs/REMOTE_ACCESS.md](docs/REMOTE_ACCESS.md).
+The step-by-step guide is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). It covers creating the Neon database and R2 bucket (with CORS for presigned uploads), the two Railway services from their config files, and the Vercel project. Using and changing Footrail from a phone is covered in [docs/REMOTE_ACCESS.md](docs/REMOTE_ACCESS.md).
 
 ---
 
@@ -509,7 +509,7 @@ AI-Retail/
 | [BUILD_SUMMARY](docs/BUILD_SUMMARY.md) | What works, with evidence; what is blocked; risks |
 | [PROJECT_AUDIT](docs/PROJECT_AUDIT.md) | Problems found in v1 and how each was fixed |
 | [DEPLOYMENT](docs/DEPLOYMENT.md) | Neon, R2, Railway and Vercel, step by step |
-| [REMOTE_ACCESS](docs/REMOTE_ACCESS.md) | Using and changing PurpleSol from a phone |
+| [REMOTE_ACCESS](docs/REMOTE_ACCESS.md) | Using and changing Footrail from a phone |
 | [CV_VALIDATION](docs/CV_VALIDATION.md) | Accuracy, speed, setup advice for cameras |
 | [REID](docs/REID.md) | How shopper re-identification works and its limits |
 | [METRICS](docs/METRICS.md) | Definition of every number on the dashboard |

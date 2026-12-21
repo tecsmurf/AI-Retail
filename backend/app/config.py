@@ -1,4 +1,4 @@
-"""PurpleSol Backend Configuration.
+"""Footrail Backend Configuration.
 
 All settings come from environment variables (or a local ``.env`` file in
 development). Production refuses to start with insecure defaults; see
@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     )
 
     # ── Application ──────────────────────────────────────────────
-    app_name: str = "PurpleSol"
+    app_name: str = "Footrail"
     app_version: str = "2.0.0"
     app_env: str = Field(default="development", alias="APP_ENV")
     log_level: str = Field(default="INFO", alias="LOG_LEVEL")
@@ -35,7 +35,7 @@ class Settings(BaseSettings):
 
     # ── Database ─────────────────────────────────────────────────
     database_url: str = Field(
-        default="sqlite+aiosqlite:///./purplesol.db",
+        default="sqlite+aiosqlite:///./footrail.db",
         alias="DATABASE_URL",
     )
     db_echo: bool = Field(default=False, alias="DB_ECHO")
@@ -117,7 +117,7 @@ class Settings(BaseSettings):
     job_stale_after_seconds: int = Field(default=180, alias="JOB_STALE_AFTER_SECONDS")
     job_max_attempts: int = Field(default=3, alias="JOB_MAX_ATTEMPTS")
     job_timeout_seconds: int = Field(default=6 * 3600, alias="JOB_TIMEOUT_SECONDS")
-    worker_tmp_dir: str = Field(default="/tmp/purplesol-worker", alias="WORKER_TMP_DIR")
+    worker_tmp_dir: str = Field(default="/tmp/footrail-worker", alias="WORKER_TMP_DIR")
 
     @property
     def is_production(self) -> bool:
